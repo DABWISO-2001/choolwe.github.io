@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    :root {
+      --name: "HER_NAME_HERE";
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4, #fbc2eb);
+      overflow: hidden;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.7);
+      transform: rotate(45deg);
+      animation: float 10s linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+    }
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      padding: 32px 28px;
+      max-width: 560px;
+      text-align: center;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 16px;
+      color: #ff5c8a;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .buttons {
+      margin-top: 22px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      font-size: 16px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff5c8a, #ff85a2);
+      color: white;
+      box-shadow: 0 8px 18px rgba(255, 92, 138, 0.4);
+    }
+
+    .yes:hover {
+      transform: translateY(-2px);
+    }
+
+    .no {
+      background: #eee;
+      color: #555;
+      position: relative;
+    }
+
+    .share {
+      background: #25D366;
+      color: white;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; animation-delay:2s;"></div>
+  <div class="heart" style="left:50%; animation-delay:4s;"></div>
+  <div class="heart" style="left:70%; animation-delay:1s;"></div>
+  <div class="heart" style="left:90%; animation-delay:3s;"></div>
+
+  <div class="card">
+   <h1>Will You Be My Valentine </h1>
+
+    <p>
+      Hey <strong>Violet Choolwe Zimba</strong>,<br><br>
+      I’ve been thinking about you and I realized something really simple but true 
+      you make my days brighter without even trying.  
+      Every conversation, every laugh, every little moment we share means more to me
+      than you know.
+      <br><br>
+      This Valentine’s Day, I don’t want anything fancy or perfect.I just want
+      you MyLo💖. Your smile, your presence and the chance to create more beautiful
+      memories together and i hope this message gives you a smile and brightens your day.
+      <br><br>
+      So here I am, asking from the heart… MyLo💕
+    </p>
+
+
+    <div class="buttons">
+      <button class="btn yes" onclick="sayYes()">Yes, I’d love to be your Valentine 💕</button>
+      <button class="btn no" id="noBtn">No </button>
+      <a class="btn share" href="#" onclick="shareWhatsApp()">Share 💬</a>
+    </div>
+  </div>
+
+  <script>
+    // Funny runaway NO button
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function sayYes() {
+      alert('Hmmmmmmm aba bamakonda!!!!! You have made my heart happy and looking foward to the day of love');
+      document.body.requestFullscreen?.();
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(
+        "Someone just asked me to be their Valentine 💖🥰"
+      );
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>
